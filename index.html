@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b1f2b">
+  <meta name="description" content="Vánoční překvapení a výběr termínu společného nákupního dne.">
+  <title>Jeden den jen pro tebe ♥</title>
+  <style>
+    :root {
+      --wine: #642637;
+      --wine-dark: #431923;
+      --wine-soft: #8d5260;
+      --cream: #fbf6ed;
+      --paper: #fffdf8;
+      --gold: #c39a55;
+      --gold-light: #ead9b8;
+      --ink: #34262a;
+      --muted: #826f70;
+      --line: rgba(100, 38, 55, .13);
+      --shadow: 0 24px 70px rgba(58, 24, 32, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(221, 193, 145, .18), transparent 25rem),
+        radial-gradient(circle at 92% 38%, rgba(100, 38, 55, .06), transparent 30rem),
+        var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+      min-height: 100vh;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+    .intro {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 24px; color: #fff8ed; text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(195,154,85,.23), transparent 42%),
+        linear-gradient(145deg, #39151f, #642637 58%, #35151d);
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .intro::before, .intro::after {
+      content: '✦'; position: absolute; color: rgba(234,217,184,.65); font-size: 18px;
+    }
+    .intro::before { top: 13%; left: 15%; }
+    .intro::after { right: 16%; bottom: 17%; font-size: 25px; }
+    .intro-inner { width: min(540px, 100%); }
+    .eyebrow { letter-spacing: .24em; text-transform: uppercase; font: 10px/1.5 Arial, sans-serif; }
+    .intro .eyebrow { color: #e7c994; }
+    .envelope {
+      width: 116px; height: 82px; margin: 38px auto 30px; position: relative;
+      border: 1px solid rgba(234,217,184,.8); border-radius: 5px;
+      background: linear-gradient(145deg, #f8e9ca, #d9b77d);
+      box-shadow: 0 18px 45px rgba(0,0,0,.24);
+      transform: rotate(-3deg);
+    }
+    .envelope::before {
+      content: ''; position: absolute; inset: 0; clip-path: polygon(0 0, 50% 58%, 100% 0);
+      background: #f1dfbd; border-bottom: 1px solid rgba(100,38,55,.15);
+    }
+    .envelope::after {
+      content: '♥'; position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%);
+      color: var(--wine); font: 23px Georgia, serif;
+    }
+    .intro h1 { font-size: clamp(36px, 7vw, 58px); font-weight: 400; line-height: 1.08; margin: 12px 0; }
+    .intro p { color: rgba(255,248,237,.78); font: 14px/1.8 Arial, sans-serif; max-width: 390px; margin: 14px auto 28px; }
+    .gold-button {
+      border: 0; color: #3e2025; background: linear-gradient(135deg, #f0ddb8, #c69b58);
+      border-radius: 999px; padding: 15px 25px; font: 700 11px Arial, sans-serif;
+      letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 10px 28px rgba(0,0,0,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .gold-button:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,.23); }
+    .intro.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+    .page { width: min(1040px, calc(100% - 36px)); margin: 0 auto; padding: 32px 0 54px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; color: var(--wine); }
+    .brand { display: flex; align-items: center; gap: 9px; font: 700 10px Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 14px; }
+    .top-note { font: 11px Arial, sans-serif; color: var(--muted); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; padding: 66px 0 56px; }
+    .hero-copy .eyebrow { color: var(--gold); }
+    h2 { font-size: clamp(42px, 6vw, 68px); font-weight: 400; line-height: .98; letter-spacing: -.045em; color: var(--wine-dark); margin: 18px 0 20px; }
+    h2 em { color: var(--wine-soft); font-weight: 400; }
+    .hero-copy > p { max-width: 490px; color: #735f62; font: 15px/1.85 Arial, sans-serif; }
+    .signature { margin-top: 25px; color: var(--wine-soft); font-style: italic; font-size: 18px; }
+    .gift-scene { min-height: 330px; position: relative; display: grid; place-items: center; }
+    .halo { position: absolute; width: min(320px, 80vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(234,217,184,.65), rgba(234,217,184,.12) 65%, transparent 70%); }
+    .gift { width: 218px; height: 184px; position: relative; z-index: 1; filter: drop-shadow(0 20px 20px rgba(68,25,36,.16)); }
+    .gift-box { position: absolute; bottom: 0; left: 11px; width: 196px; height: 139px; border-radius: 5px; background: linear-gradient(135deg, #82394b, #5b1f2b); }
+    .gift-box::before { content: ''; position: absolute; left: 80px; width: 34px; height: 100%; background: linear-gradient(90deg, #d8b576, #f0ddb8, #bd8f4d); }
+    .gift-lid { position: absolute; top: 30px; left: 0; width: 218px; height: 32px; border-radius: 5px; background: linear-gradient(135deg, #965064, #6e2b3d); z-index: 2; }
+    .gift-lid::before { content: ''; position: absolute; left: 92px; width: 34px; height: 32px; background: linear-gradient(90deg, #d8b576, #f0ddb8, #bd8f4d); }
+    .bow { position: absolute; top: 0; left: 83px; width: 52px; height: 42px; z-index: 3; }
+    .bow::before, .bow::after { content: ''; position: absolute; top: 7px; width: 29px; height: 23px; border: 8px solid #e3c58f; border-radius: 80% 80% 15% 80%; }
+    .bow::before { left: -9px; transform: rotate(28deg); }
+    .bow::after { right: -9px; transform: scaleX(-1) rotate(28deg); }
+    .gift-heart { position: absolute; z-index: 4; left: 96px; top: 86px; color: #f3dfb9; font-size: 24px; }
+    .spark { position: absolute; color: var(--gold); z-index: 2; }
+    .s1 { top: 24px; right: 24px; font-size: 22px; }.s2 { bottom: 28px; left: 18px; font-size: 17px; }.s3 { top: 75px; left: 10px; font-size: 12px; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 0 0 70px; }
+    .feature { background: rgba(255,253,248,.7); border: 1px solid var(--line); padding: 22px 20px; border-radius: 13px; }
+    .feature-icon { color: var(--gold); font-size: 21px; }
+    .feature h3 { margin: 12px 0 7px; font: 700 12px Arial, sans-serif; letter-spacing: .04em; color: var(--wine); }
+    .feature p { margin: 0; color: var(--muted); font: 12px/1.65 Arial, sans-serif; }
+    .booking { width: min(690px, 100%); margin: 0 auto; background: var(--paper); border: 1px solid rgba(195,154,85,.35); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+    .booking-head { background: linear-gradient(135deg, #54202e, #703044); color: #fff8ed; padding: 30px 34px 26px; text-align: center; }
+    .booking-head .eyebrow { color: #e5c992; }
+    .booking-head h3 { margin: 11px 0 8px; font-size: 31px; font-weight: 400; }
+    .booking-head p { margin: 0; color: rgba(255,248,237,.72); font: 12px/1.6 Arial, sans-serif; }
+    .booking-body { padding: 30px 34px 34px; }
+    .field-label { display: block; margin: 0 0 10px; color: var(--wine); font: 700 11px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    input[type="date"], textarea { width: 100%; border: 1px solid #e6d9cd; border-radius: 9px; background: #fffdfa; color: var(--ink); padding: 14px 15px; outline: none; font: 14px Arial, sans-serif; }
+    input[type="date"]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(195,154,85,.13); }
+    .hint { margin: 9px 0 24px; color: #9a8885; font: 11px/1.5 Arial, sans-serif; }
+    textarea { min-height: 88px; resize: vertical; }
+    .submit-row { margin-top: 23px; display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+    .submit-button { border: 0; border-radius: 999px; padding: 15px 23px; background: var(--wine); color: #fff8ed; font: 700 11px Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .submit-button:hover:not(:disabled) { background: var(--wine-dark); transform: translateY(-1px); }
+    .submit-button:disabled { opacity: .45; cursor: not-allowed; }
+    .secure-note { color: #9a8885; font: 10px/1.5 Arial, sans-serif; }
+    .status { display: none; margin-top: 18px; padding: 15px 17px; border-radius: 9px; font: 13px/1.6 Arial, sans-serif; }
+    .status.show { display: block; }
+    .status.success { background: #edf5ed; color: #315d3b; border: 1px solid #cfe2d0; }
+    .status.error { background: #fbefed; color: #8b332c; border: 1px solid #efd0cb; }
+    .footer { text-align: center; padding-top: 45px; color: #a18d89; font: 11px Arial, sans-serif; }
+    .footer span { color: var(--wine-soft); }
+    .fade-in { animation: rise .75s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 28px, 520px); padding-top: 20px; }
+      .top-note { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 8px; padding: 54px 0 38px; text-align: center; }
+      .hero-copy > p { margin-left: auto; margin-right: auto; }
+      .gift-scene { min-height: 250px; }
+      .gift { transform: scale(.86); }
+      .features { grid-template-columns: 1fr; gap: 9px; margin-bottom: 48px; }
+      .feature { display: grid; grid-template-columns: 34px 1fr; column-gap: 9px; padding: 15px 17px; }
+      .feature-icon { grid-row: span 2; align-self: center; }
+      .feature h3 { margin: 1px 0 4px; }
+      .booking-head { padding: 25px 20px 22px; }
+      .booking-body { padding: 24px 20px 25px; }
+      .submit-row { align-items: flex-start; }
+      .submit-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <section class="intro" id="intro" aria-label="Vánoční překvapení">
+    <div class="intro-inner">
+      <div class="eyebrow">Malé vánoční překvapení</div>
+      <div class="envelope" aria-hidden="true"></div>
+      <h1>Jen pro tebe.</h1>
+      <p>Mám pro tebe jeden dárek, který si můžeš naplánovat přesně podle sebe.</p>
+      <button class="gold-button" id="openGift">Otevřít dárek <span aria-hidden="true">♡</span></button>
+    </div>
+  </section>
+
+  <main class="page" id="mainContent">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark">✦</span> Vánoční překvapení</div>
+      <div class="top-note">Vyrobeno s láskou a trochou vánoční magie</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy fade-in">
+        <div class="eyebrow">Tvůj dárek letos</div>
+        <h2>Jeden den.<br><em>Jen pro tebe.</em></h2>
+        <p>Vyrazíme spolu na nákupy, projdeme obchody, dáme si něco dobrého a ty si vybereš přesně to, co ti udělá radost. Žádné „to je moc drahé“ ani „to nepotřebuju“.</p>
+        <div class="signature">Všechno je na mě. ❤️</div>
+      </div>
+      <div class="gift-scene" aria-hidden="true">
+        <div class="halo"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+        <div class="gift"><div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div><div class="gift-heart">♥</div></div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Co tě čeká">
+      <article class="feature"><div class="feature-icon">✧</div><h3>Ty si vybíráš</h3><p>Obchody i nákupy jsou tentokrát podle tvého přání.</p></article>
+      <article class="feature"><div class="feature-icon">♡</div><h3>Já to platím</h3><p>Rozpočet dnes neřešíš. Tenhle dárek je ode mě.</p></article>
+      <article class="feature"><div class="feature-icon">❋</div><h3>Užijeme si den</h3><p>Čeká nás společný den, dobré jídlo a spousta radosti.</p></article>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="booking-head">
+        <div class="eyebrow">Teď je řada na tobě</div>
+        <h3>Vyber si svůj den</h3>
+        <p>Označ datum, které se ti nejvíc hodí. Těším se! ♥</p>
+      </div>
+      <div class="booking-body">
+        <form id="reservationForm">
+          <label class="field-label" for="date">Kdy vyrazíme?</label>
+          <input id="date" name="Vybraný termín" type="date" required>
+          <p class="hint">Můžeš si vybrat libovolný den od dneška. Kdyby se nám to nakonec nehodilo, domluvíme se. 😊</p>
+
+          <label class="field-label" for="note">Chceš mi k tomu něco napsat? <span style="font-weight:400;text-transform:none;letter-spacing:0">(nepovinné)</span></label>
+          <textarea id="note" name="Vzkaz" maxlength="500" placeholder="Třeba kam by ses chtěla podívat nebo na co máš chuť…"></textarea>
+
+          <div class="submit-row">
+            <button class="submit-button" id="submitButton" type="submit" disabled>Potvrdit můj den ♥</button>
+            <div class="secure-note">Termín se odešle přímo jako e-mail.</div>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">Krásné Vánoce <span>♥</span> a těším se na náš den.</footer>
+  </main>
+
+  <script>
+    // E-mail příjemce rezervace. Pro změnu stačí upravit adresu v URL níže.
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/liskamartin04@seznam.cz';
+
+    const intro = document.getElementById('intro');
+    const openGift = document.getElementById('openGift');
+    const dateInput = document.getElementById('date');
+    const submitButton = document.getElementById('submitButton');
+    const form = document.getElementById('reservationForm');
+    const statusBox = document.getElementById('status');
+
+    // Nastaví nejstarší povolený termín na dnešek podle místního času zařízení.
+    const now = new Date();
+    const localToday = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    dateInput.min = localToday;
+
+    openGift.addEventListener('click', () => {
+      intro.classList.add('closed');
+      document.getElementById('mainContent').setAttribute('tabindex', '-1');
+    });
+
+    dateInput.addEventListener('change', () => {
+      submitButton.disabled = !dateInput.value || dateInput.value < dateInput.min;
+      statusBox.className = 'status';
+      statusBox.textContent = '';
+    });
+
+    function formatDate(value) {
+      const [year, month, day] = value.split('-').map(Number);
+      return new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(year, month - 1, day));
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!dateInput.value || dateInput.value < dateInput.min) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Odesílám…';
+      statusBox.className = 'status';
+
+      const payload = {
+        _subject: '🎁 Vybraný termín nákupního dne',
+        _template: 'table',
+        'Vybraný termín': formatDate(dateInput.value),
+        'Datum (pro kontrolu)': dateInput.value,
+        'Vzkaz': document.getElementById('note').value.trim() || 'Bez vzkazu',
+        'Zdroj': 'Vánoční dárkový web'
+      };
+
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || 'Služba e-mail nepřijala.');
+        }
+        statusBox.className = 'status show success';
+        statusBox.innerHTML = '<strong>Máme domluveno! ♥</strong><br>Tvůj vybraný termín ' + formatDate(dateInput.value) + ' jsem dostal. Už se těším!';
+        form.querySelector('textarea').disabled = true;
+        dateInput.disabled = true;
+        submitButton.textContent = 'Termín odeslán';
+      } catch (error) {
+        statusBox.className = 'status show error';
+        statusBox.textContent = 'E-mail se nepodařilo odeslat. Zkontroluj prosím připojení k internetu a zkus to znovu. Pokud je web právě poprvé spuštěný, může být ještě potřeba potvrdit adresu přes e-mail od FormSubmit.';
+        submitButton.disabled = false;
+        submitButton.textContent = 'Zkusit odeslat znovu';
+      }
+    });
+  </script>
+</body>
+</html>
